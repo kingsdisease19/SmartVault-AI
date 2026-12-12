@@ -1,0 +1,11 @@
+# Dependencies (rebuilt with npm install)
+node_modules/
+
+# Secrets and local configuration
+.env
+
+# Build output
+dist/
+
+# Logs
+npm-debug.log*
