@@ -1,11 +1,14 @@
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
   plugins: [react()],
-})
+  server: {
+    // Forward /api requests to the Express backend during development.
+    proxy: {
+      "/api": "http://localhost:3000",
+    },
+  },
+});
+
+// the code here is a Vite configuration file for a React frontend application. It imports the necessary modules and exports a configuration object that includes the React plugin and a server proxy setup. The proxy configuration forwards any requests made to the "/api" endpoint to the Express backend running on "http://localhost:3000". This allows the frontend to communicate with the backend during development without encountering cross-origin issues.

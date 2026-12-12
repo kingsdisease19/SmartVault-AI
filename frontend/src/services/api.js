@@ -11,6 +11,12 @@ export async function checkHealth() {
       throw new Error(`Backend responded with status ${response.status}`);
     }
 
+    // A healthy API answers with JSON. HTML here usually means the Vite proxy isn't forwarding /api.
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error("Backend did not return JSON (is the Vite proxy configured?)");
+    }
+
     return await response.json();
   } finally {
     clearTimeout(timer);

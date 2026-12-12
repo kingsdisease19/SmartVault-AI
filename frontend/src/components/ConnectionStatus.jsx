@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { checkHealth } from "../services/api.js";
 
 const labels = {
@@ -11,8 +11,7 @@ export default function ConnectionStatus() {
   const [status, setStatus] = useState("loading");
   const [details, setDetails] = useState(null);
 
-  async function runCheck() {
-    setStatus("loading");
+  const loadHealth = useCallback(async () => {
     try {
       const data = await checkHealth();
       setDetails(data);
@@ -21,19 +20,24 @@ export default function ConnectionStatus() {
       setDetails({ message: error.message });
       setStatus("disconnected");
     }
-  }
-
-  // Run the check once, when the component first appears.
-  useEffect(() => {
-    runCheck();
   }, []);
+
+  // Check once when the component first appears.
+  useEffect(() => {
+    loadHealth();
+  }, [loadHealth]);
+
+  function retry() {
+    setStatus("loading");
+    loadHealth();
+  }
 
   return (
     <section className="card">
       <div className="status-row">
         <span className={`status-dot ${status}`} />
         <strong>{labels[status]}</strong>
-        <button className="btn-secondary" onClick={runCheck} disabled={status === "loading"}>
+        <button className="btn-secondary" onClick={retry} disabled={status === "loading"}>
           Check again
         </button>
       </div>
