@@ -50,11 +50,13 @@ p { margin: 0; }
 .stat-hint { font-size: 0.8rem; color: var(--muted); }
 
 /* Connection status */
+.status-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.status-header h2 { margin: 0; }
 .status-row { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.4rem; }
-.status-row button { margin-left: auto; }
 .status-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warn); }
 .status-dot.connected { background: var(--ok); }
 .status-dot.disconnected { background: var(--bad); }
+.status-dot.unknown { background: #98a2b3; }
 .btn-secondary {
   background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
   padding: 0.4rem 0.8rem; font: inherit; cursor: pointer;

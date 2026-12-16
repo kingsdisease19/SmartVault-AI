@@ -7,7 +7,9 @@ export async function checkHealth() {
   try {
     const response = await fetch("/api/health", { signal: controller.signal });
 
-    if (!response.ok) {
+    // 503 is a valid health report: the API is up but a dependency is down.
+    // Any other non-2xx status means something is wrong with the API itself.
+    if (!response.ok && response.status !== 503) {
       throw new Error(`Backend responded with status ${response.status}`);
     }
 
