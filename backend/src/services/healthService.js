@@ -13,3 +13,5 @@ export async function checkDatabase() {
     return { status: "down" };
   }
 }
+
+// this code young man or woman has only one job: to check if the database is reachable. It does not check if the database has the right tables, or if the tables have the right columns, or if the tables have the right data. Those are all separate concerns that belong in a different part of the codebase.
