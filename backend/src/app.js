@@ -1,6 +1,7 @@
 import express from "express";
 import healthRoutes from "./routes/healthRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import documentRoutes from "./routes/documentRoutes.js";
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.get("/api", (req, res) => {
 });
 
 app.use("/api/health", healthRoutes);
+app.use("/api/documents", documentRoutes);
 
 // These two must come LAST: they catch whatever the routes above didn't handle.
 app.use(notFound);
