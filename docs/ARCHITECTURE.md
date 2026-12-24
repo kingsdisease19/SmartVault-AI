@@ -30,10 +30,10 @@ flowchart LR
 
     UI --> PX --> RT
     SV --> DB
-    SV -.-> FS
+    RT --> FS
 ```
 
-Solid arrows are Built or Designed for the current milestone. The dotted arrow (file storage) is Planned.
+Solid arrows are Built or Designed for the current milestone.
 
 ## 3. Components
 
@@ -64,7 +64,7 @@ Stores structured information about documents (metadata). Tables, keys and rules
 Metadata and files are stored separately:
 
 - **PostgreSQL** holds a row describing each document: name, type, size, status, category, and where the file is.
-- **File storage** holds the actual file bytes. Initially a local folder, `backend/storage/` (excluded from Git). Later it could move to cloud object storage without changing the database design.
+- **File storage** holds the actual file bytes. Built: files are stored in the local `backend/storage/` folder (excluded from Git). Only PDF, DOCX, and TXT files are accepted, with a 10 MB maximum. Later it could move to cloud object storage without changing the database design.
 
 The database stores only a **relative** `storage_path` (for example `2026/12/<id>.pdf`), never an absolute `C:\...` path, so storage can move without breaking records.
 
@@ -132,20 +132,22 @@ One category can classify many documents. A document has zero or one category.
 | `document_embeddings` | `chunk_id` references `document_chunks.id` |
 | `audit_logs` | Records who did what to which document |
 
-## 5. How a document will travel (upload is Planned)
+## 5. How a document travels (backend upload is Built)
 
 ```mermaid
 sequenceDiagram
     participant U as React app
+    participant M as Upload middleware
     participant A as Express controller
     participant S as Document service
     participant F as File storage
     participant D as PostgreSQL
 
-    U->>A: POST /api/documents (file)
-    A->>A: Validate file type and size
-    A->>S: createDocument(file info)
-    S->>F: Save file to storage_path
+    U->>M: POST /api/documents (multipart)
+    M->>M: Validate file type and size; save under a random UUID name
+    M->>A: File and form data
+    A->>A: Validate name and category; derive relative storage path
+    A->>S: createDocument(file metadata)
     S->>D: INSERT metadata row
     D-->>S: New document record
     S-->>A: Record
@@ -159,6 +161,7 @@ sequenceDiagram
 | GET | `/api` | Application info | Built |
 | GET | `/api/health` | API health; will also report database status, returning 503 if the database is down | Built (database part Designed) |
 | GET | `/api/documents` | List documents | Designed |
+| POST | `/api/documents` | Upload a file (multipart) and create its record | Built |
 
 ## 7. Feature status
 
@@ -171,7 +174,7 @@ sequenceDiagram
 | Database connection pool and database health | Designed |
 | `categories` and `documents` tables | Designed |
 | Real documents on the dashboard | Designed |
-| Document upload and file storage | Planned |
+| Document upload and file storage | Built (backend; upload form Designed) |
 | Users, organizations, permissions | Planned |
 | Search | Planned |
 | AI question answering (chunks, embeddings) | Planned |
@@ -186,4 +189,5 @@ sequenceDiagram
 | `/api/health` returns 503 with a JSON body when the database is down | A broken dependency must not look healthy; the JSON still says which part failed |
 | `TIMESTAMPTZ` for all timestamps | Stores an absolute moment; avoids timezone errors |
 | Metadata in PostgreSQL, files in storage | Files are large; the database stays small and fast |
+| Files stored under random UUID names | The user's filename is never used on disk, which prevents collisions and path tricks |
 | Services layer for SQL | Controllers handle HTTP only |

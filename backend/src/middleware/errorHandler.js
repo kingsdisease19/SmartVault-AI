@@ -9,9 +9,20 @@ export function notFound(req, res) {
 // Express recognises error handlers by their FOUR parameters (err, req, res, next).
 export function errorHandler(err, req, res, next) {
   console.error(err);
-  const status = err.status || 500;
+
+  let status = err.status || 500;
+  let message = err.message;
+
+  // multer reports its own errors with codes instead of status numbers.
+  if (err.code === "LIMIT_FILE_SIZE") {
+    status = 413; // Payload Too Large
+    message = "File is too large. Maximum size is 10 MB.";
+  } else if (err.name === "MulterError") {
+    status = 400;
+  }
+
   res.status(status).json({
-    error: status === 500 ? "Internal Server Error" : err.message,
+    error: status === 500 ? "Internal Server Error" : message,
   });
 }
 

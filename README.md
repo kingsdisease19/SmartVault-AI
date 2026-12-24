@@ -95,6 +95,8 @@ Open http://localhost:5173
 |---|---|---|
 | GET | `/api` | Application name, version and endpoint list |
 | GET | `/api/health` | Health check; returns status, uptime and timestamp |
+| GET | `/api/documents` | List documents, newest first |
+| POST | `/api/documents` | Upload a document (PDF, DOCX, TXT, max 10 MB) |
 
 Unknown paths return a JSON `404`. Malformed JSON bodies return `400`.
 

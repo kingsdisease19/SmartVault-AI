@@ -27,3 +27,32 @@ export async function listDocuments({ limit = 20 } = {}) {
     fileSizeBytes: Number(row.fileSizeBytes),
   }));
 }
+
+export async function createDocument({
+  name,
+  originalFilename,
+  mimeType,
+  fileSizeBytes,
+  storagePath,
+  categoryId,
+}) {
+  // RETURNING gives back the new row (including the generated id and timestamps)
+  // without a second query.
+  const result = await pool.query(
+    `INSERT INTO documents
+       (name, original_filename, mime_type, file_size_bytes, storage_path, category_id)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING id,
+               name,
+               original_filename AS "originalFilename",
+               mime_type         AS "mimeType",
+               file_size_bytes   AS "fileSizeBytes",
+               status,
+               category_id       AS "categoryId",
+               created_at        AS "createdAt"`,
+    [name, originalFilename, mimeType, fileSizeBytes, storagePath, categoryId]
+  );
+
+  const row = result.rows[0];
+  return { ...row, fileSizeBytes: Number(row.fileSizeBytes) };
+}

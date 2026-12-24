@@ -9,3 +9,6 @@ dist/
 
 # Logs
 npm-debug.log*
+
+# Uploaded documents: never commit these
+backend/storage/
