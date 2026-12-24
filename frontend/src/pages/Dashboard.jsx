@@ -1,6 +1,8 @@
+import { useState } from "react";
 import ConnectionStatus from "../components/ConnectionStatus.jsx";
 import StatCard from "../components/StatCard.jsx";
 import RecentDocuments from "../components/RecentDocuments.jsx";
+import UploadForm from "../components/UploadForm.jsx";
 
 // SAMPLE VALUES: real numbers come once PostgreSQL is connected.
 const sampleStats = [
@@ -11,6 +13,9 @@ const sampleStats = [
 ];
 
 export default function Dashboard() {
+  // Bumping this number tells RecentDocuments to reload.
+  const [refreshKey, setRefreshKey] = useState(0);
+
   return (
     <main className="dashboard">
       <header className="page-header">
@@ -33,7 +38,9 @@ export default function Dashboard() {
         ))}
       </section>
 
-      <RecentDocuments />
+      <UploadForm onUploaded={() => setRefreshKey((key) => key + 1)} />
+
+      <RecentDocuments refreshKey={refreshKey} />
     </main>
   );
 }

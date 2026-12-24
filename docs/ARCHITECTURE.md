@@ -44,6 +44,7 @@ Solid arrows are Built or Designed for the current milestone.
 | `ConnectionStatus` | Shows live backend status from `/api/health` | Built (database status Designed) |
 | `StatCard` | Displays one statistic | Built (values are sample data) |
 | `RecentDocuments` | Lists documents | Built with sample data; real data Designed |
+| `UploadForm` | Upload form with client-side checks | Built |
 | `services/api.js` | The only place that calls the backend | Built |
 
 ### Backend (Node.js + Express, ES Modules)
@@ -162,6 +163,7 @@ sequenceDiagram
 | GET | `/api/health` | API health; will also report database status, returning 503 if the database is down | Built (database part Designed) |
 | GET | `/api/documents` | List documents | Designed |
 | POST | `/api/documents` | Upload a file (multipart) and create its record | Built |
+| GET | `/api/categories` | List categories | Built |
 
 ## 7. Feature status
 
@@ -174,7 +176,7 @@ sequenceDiagram
 | Database connection pool and database health | Designed |
 | `categories` and `documents` tables | Designed |
 | Real documents on the dashboard | Designed |
-| Document upload and file storage | Built (backend; upload form Designed) |
+| Document upload and file storage | Built |
 | Users, organizations, permissions | Planned |
 | Search | Planned |
 | AI question answering (chunks, embeddings) | Planned |
@@ -190,4 +192,5 @@ sequenceDiagram
 | `TIMESTAMPTZ` for all timestamps | Stores an absolute moment; avoids timezone errors |
 | Metadata in PostgreSQL, files in storage | Files are large; the database stays small and fast |
 | Files stored under random UUID names | The user's filename is never used on disk, which prevents collisions and path tricks |
+| Upload checks run in both browser and server | Browser checks give instant feedback; server checks are the authority |
 | Services layer for SQL | Controllers handle HTTP only |

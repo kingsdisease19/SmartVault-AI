@@ -84,3 +84,19 @@ th { color: var(--muted); font-weight: 600; }
   .dashboard { padding: 1.25rem; }
   .search { width: 100%; }
 }
+
+/* Upload form */
+.upload-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 0.35rem; font-size: 0.9rem; }
+.field span { color: var(--muted); }
+.field input[type="text"], .field select {
+  padding: 0.55rem 0.7rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; background: var(--surface);
+}
+.btn-primary {
+  background: var(--accent); color: #fff; border: none; border-radius: 8px;
+  padding: 0.65rem 1.2rem; font: inherit; cursor: pointer;
+}
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-message { margin-top: 0.9rem; font-size: 0.9rem; }
+.form-message.error { color: var(--bad); }
+.form-message.success { color: var(--ok); }

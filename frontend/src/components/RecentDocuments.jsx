@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { getDocuments } from "../services/api.js";
 import { formatBytes, formatDate } from "../utils/format.js";
 
-export default function RecentDocuments() {
+export default function RecentDocuments({ refreshKey }) {
   const [phase, setPhase] = useState("loading"); // "loading" | "ready" | "error"
   const [documents, setDocuments] = useState([]);
   const [errorMessage, setErrorMessage] = useState("");
@@ -20,7 +20,7 @@ export default function RecentDocuments() {
 
   useEffect(() => {
     load();
-  }, [load]);
+  }, [load, refreshKey]);
 
   function retry() {
     setPhase("loading");
